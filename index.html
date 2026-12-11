@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATMOS FAYZ | Botanical Hair Growth & Softness System</title>
+  <style>
+    :root {
+      --bg-dark: #0e0e0e;
+      --bg-card: #171717;
+      --accent-gold: #c8a96e;
+      --accent-olive: #6e7b5b;
+      --text-light: #f4f1ea;
+      --text-muted: #a6a29a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 6%;
+      border-bottom: 1px solid #262626;
+      position: sticky;
+      top: 0;
+      background: rgba(14, 14, 14, 0.95);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--accent-gold);
+    }
+
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-gold);
+    }
+
+    .hero {
+      padding: 6rem 6% 5rem;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--accent-olive);
+      color: var(--accent-gold);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-gold);
+      color: #0e0e0e;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary:hover { background: rgba(200, 169, 110, 0.1); }
+
+    section {
+      padding: 4.5rem 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent-gold);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 3rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid #262626;
+      padding: 2rem;
+      border-radius: 8px;
+    }
+
+    .card h3 {
+      color: var(--accent-gold);
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent-olive);
+      padding: 1.5rem;
+      border-radius: 6px;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-card h4 {
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .sizes-tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      background: rgba(200, 169, 110, 0.1);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .waitlist-box {
+      background: linear-gradient(145deg, #1a1916, #121212);
+      border: 1px solid var(--accent-gold);
+      border-radius: 10px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 2rem auto 0;
+    }
+
+    .waitlist-form {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .waitlist-form input, .waitlist-form select {
+      padding: 0.85rem 1rem;
+      border-radius: 4px;
+      border: 1px solid #333;
+      background: #0e0e0e;
+      color: var(--text-light);
+      min-width: 220px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 6%;
+      border-top: 1px solid #262626;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ATMOS FAYZ</div>
+    <nav>
+      <a href="#concept">Concept</a>
+      <a href="#system">7-Step System</a>
+      <a href="#waitlist">Early Access</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="badge">Clean Botanical Care • All Ages</span>
+    <h1>Bridging the Gap Between Harsh Chemicals & Raw DIYs</h1>
+    <p>A precision 7-product hair growth and softness system engineered for African hair textures—crafted for daily home routines, barbers, and professional salons.</p>
+    <div class="cta-group">
+      <a href="#waitlist" class="btn-primary">Join Launch Waitlist</a>
+      <a href="#system" class="btn-secondary">Explore the 7 Products</a>
+    </div>
+  </section>
+
+  <section id="concept">
+    <h2 class="section-title">Why ATMOS FAYZ?</h2>
+    <p class="section-subtitle">Formulated to deliver deep moisture, scalp health, and lasting softness without compromise.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>No Harsh Chemicals</h3>
+        <p>Free from drying sulfates, heavy silicones, and harsh relaxers that weaken strands and irritate the scalp.</p>
+      </div>
+      <div class="card">
+        <h3>Beyond Kitchen DIYs</h3>
+        <p>Scientifically balanced ratios of hydrosols, humectants, and botanical oils—shelf-stable, lightweight, and residue-free.</p>
+      </div>
+      <div class="card">
+        <h3>Home, Salon & Barber Ready</h3>
+        <p>Designed for effortless individual daily care and high-efficiency professional backbar use across all age groups.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="system">
+    <h2 class="section-title">The 7-Product Step-by-Step System</h2>
+    <p class="section-subtitle">Available in individual sizes for personal use and salon/barber backbar sizing.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">Step 01 • Prep</div>
+        <h4>Pre-Poo Detangling Elixir</h4>
+        <p>Softens knots and protects strands before cleansing to minimize breakage.</p>
+        <span class="sizes-tag">150ml • 200ml • 300ml</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 02 • Cleanse</div>
+        <h4>Gentle Clarifying Shampoo</h4>
+        <p>Lifts buildup from scalp and curls while preserving natural moisture.</p>
+        <span class="sizes-tag">150ml • 200ml • 300ml</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 03 • Restore</div>
+        <h4>Deep Softening Hair Mask</h4>
+        <p>Rich humectant-powered treatment that rinses clean for silky elasticity.</p>
+        <span class="sizes-tag">150ml • 200ml • 300ml</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 04 • Hydrate</div>
+        <h4>Botanical Hydrosol Hair Mist</h4>
+        <p>Pure water-based daily refresher with glycerin & sorbitol for instant hydration.</p>
+        <span class="sizes-tag">150ml • 200ml • 300ml</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 05 • Moisturize</div>
+        <h4>Leave-In Conditioning Milk</h4>
+        <p>Locks water into the hair shaft for all-day manageability and curl definition.</p>
+        <span class="sizes-tag">150ml • 200ml • 300ml</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 06 • Nourish</div>
+        <h4>Follicle Growth Scalp Oil</h4>
+        <p>Targeted lightweight oil blend to stimulate roots and soothe dry scalps.</p>
+        <span class="sizes-tag">50ml • 100ml</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 07 • Seal</div>
+        <h4>Moisture-Lock Sealing Oil</h4>
+        <p>Seals cuticles to prevent moisture loss and add natural sheen without weight.</p>
+        <span class="sizes-tag">50ml • 100ml</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <div class="waitlist-box">
+      <h2 class="section-title">Be First When Online Ordering Opens</h2>
+      <p style="color: var(--text-muted);">Sign up for launch updates, early-bird bundles, or wholesale inquiries for salons and barbershops.</p>
+      <form class="waitlist-form" onsubmit="event.preventDefault(); alert('Thank you! You are on the ATMOS FAYZ launch list.'); this.reset();">
+        <input type="email" placeholder="Enter your email address" required />
+        <select>
+          <option value="individual">Individual Customer</option>
+          <option value="salon">Salon / Barber Wholesale</option>
+        </select>
+        <button type="submit" class="btn-primary">Notify Me</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
